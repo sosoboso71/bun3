@@ -1,0 +1,379 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+}
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.active {
+    opacity: 1 !important;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* ============================================================
+   SCENA 1 – CURCUBEU GLOBAL
+   ============================================================ */
+.colorShift {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg,
+        #ff0000, #ff00ff, #00ffff, #00ff00, #ffff00, #ff6600);
+    background-size: 400% 400%;
+    opacity: 0.9;
+    animation: colorShiftFX 4s linear infinite;
+}
+@keyframes colorShiftFX {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   SCENA 2 – PULSURI DE CULOARE
+   ============================================================ */
+.colorPulse {
+    position: absolute;
+    inset: 0;
+    opacity: 0.9;
+    animation: colorPulseFX 3s linear infinite;
+}
+@keyframes colorPulseFX {
+    0% { background: radial-gradient(circle, rgba(255,0,0,1), transparent 70%); }
+    25% { background: radial-gradient(circle, rgba(0,255,255,1), transparent 70%); }
+    50% { background: radial-gradient(circle, rgba(255,255,0,1), transparent 70%); }
+    75% { background: radial-gradient(circle, rgba(0,255,0,1), transparent 70%); }
+    100% { background: radial-gradient(circle, rgba(255,0,255,1), transparent 70%); }
+}
+
+/* ============================================================
+   SCENE 3–5 – VORTEXURI
+   ============================================================ */
+.vortex1, .vortex2, .vortex3 {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+}
+
+.vortex1 {
+    background: repeating-conic-gradient(#ff00ff 0deg 10deg, #00ffff 10deg 20deg);
+    animation: vortexSpin1 3s linear infinite;
+}
+@keyframes vortexSpin1 {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.1); }
+}
+
+.vortex2 {
+    background: repeating-conic-gradient(#ffff00 0deg 10deg, #00ff66 10deg 20deg);
+    animation: vortexSpin2 4s linear infinite;
+}
+@keyframes vortexSpin2 {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(-360deg) scale(1.15); }
+}
+
+.vortex3 {
+    background: repeating-conic-gradient(
+        #ff00ff 0deg 10deg,
+        #00ffff 10deg 20deg,
+        #ffff00 20deg 30deg,
+        #ff6600 30deg 40deg
+    );
+    animation: vortexSpin3 5s linear infinite;
+}
+@keyframes vortexSpin3 {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.2); }
+}
+
+/* ============================================================
+   SCENA 6 – VALURI NEON
+   ============================================================ */
+.waves {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255,0,255,1) 0px,
+        rgba(255,0,255,1) 20px,
+        rgba(0,0,0,0) 40px
+    );
+    opacity: 1;
+    animation: wavesFX 3s linear infinite;
+}
+@keyframes wavesFX {
+    0% { background-position: 0 0; }
+    100% { background-position: 300px 300px; }
+}
+
+/* ============================================================
+   SCENA 7 – CERCURI PULSANTE
+   ============================================================ */
+.circles {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle,
+        rgba(255,0,255,1) 0%,
+        rgba(0,255,255,1) 40%,
+        transparent 70%);
+    animation: circlesFX 2.5s ease-in-out infinite;
+}
+@keyframes circlesFX {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.4); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* ============================================================
+   SCENA 8 – PLOAIE DIAGONALĂ (super clară)
+   ============================================================ */
+.diag {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff00ff,
+        #00ffff,
+        #ffff00,
+        #ff6600,
+        #00ff66,
+        #0099ff,
+        #ff00ff
+    );
+    border: 2px solid white;
+    opacity: 1;
+    animation: diagFall 0.9s linear infinite;
+}
+
+@keyframes diagFall {
+    0% { transform: translate(-120px, -120px) rotate(0deg); }
+    100% { transform: translate(300px, 200vh) rotate(360deg); }
+}
+
+/* ============================================================
+   SCENA 9 – EXPLOZIE RADIALĂ
+   ============================================================ */
+.radial {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle, #ffffff, #00ffff, #ff00ff, #ffff00);
+    border-radius: 50%;
+    opacity: 1;
+    animation: radialBoom 1.2s ease-out infinite;
+}
+@keyframes radialBoom {
+    0% { transform: translate(0,0) scale(0.3); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(1.6); opacity: 0; }
+}
+
+/* ============================================================
+   SCENA 10 – RIPPLE NEON
+   ============================================================ */
+.ripple {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle,
+        rgba(255,0,255,1) 0%,
+        rgba(0,255,255,1) 40%,
+        transparent 70%);
+    animation: rippleFX 1.8s linear infinite;
+}
+@keyframes rippleFX {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    50% { transform: scale(1.4); opacity: 1; }
+    100% { transform: scale(0.8); opacity: 0.8; }
+}
+
+/* ============================================================
+   SCENA 11 – PLASMĂ FLUIDĂ
+   ============================================================ */
+.plasma1 {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+        rgba(255,0,255,0.7),
+        rgba(0,255,255,0.7),
+        rgba(255,255,0,0.7));
+    background-size: 200% 200%;
+    opacity: 1;
+    animation: plasmaFX1 6s ease-in-out infinite;
+}
+@keyframes plasmaFX1 {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   SCENA 12 – PLASMĂ ENERGICĂ
+   ============================================================ */
+.plasma2 {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg,
+        rgba(255,0,255,1),
+        rgba(0,255,255,1),
+        rgba(255,255,0,1));
+    background-size: 300% 300%;
+    opacity: 1;
+    animation: plasmaFX2 2.5s linear infinite;
+}
+@keyframes plasmaFX2 {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 200%; }
+}
+
+/* ============================================================
+   SPIRALE – SCENE 13–18
+   ============================================================ */
+
+.spiral1 {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        from 0deg,
+        #ff00ff 0deg 15deg,
+        #00ffff 15deg 30deg,
+        #ffff00 30deg 45deg,
+        #ff6600 45deg 60deg
+    );
+    mask-image: radial-gradient(circle, transparent 0%, black 45%, transparent 90%);
+    animation: spiral1FX 4s linear infinite;
+}
+@keyframes spiral1FX {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.1); }
+}
+
+.spiral2 {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        from 0deg,
+        #ff0000 0deg 10deg,
+        #00ff00 10deg 20deg,
+        #0000ff 20deg 30deg
+    );
+    mask-image: radial-gradient(circle, transparent 0%, black 50%, transparent 90%);
+    animation: spiral2FX 6s linear infinite;
+}
+@keyframes spiral2FX {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(-360deg) scale(1.15); }
+}
+
+.spiralGalaxy {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        #ff00ff 0deg 8deg,
+        transparent 8deg 16deg
+    );
+    mask-image: radial-gradient(circle, black 30%, transparent 90%);
+    animation: galaxyFX 5s linear infinite;
+}
+@keyframes galaxyFX {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.2); }
+}
+
+.spiralHypno {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        #ff00ff 0deg 20deg,
+        #00ffff 20deg 40deg
+    );
+    mask-image: radial-gradient(circle, transparent 0%, black 60%, transparent 95%);
+    animation: hypnoFX 3s linear infinite;
+}
+@keyframes hypnoFX {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(-360deg) scale(1.1); }
+}
+
+.spiralIn {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        #ff00ff 0deg 12deg,
+        #00ffff 12deg 24deg,
+        #ffff00 24deg 36deg
+    );
+    mask-image: radial-gradient(circle, transparent 0%, black 50%, transparent 95%);
+    animation: spiralInFX 3s linear infinite;
+}
+@keyframes spiralInFX {
+    0% { transform: rotate(0deg) scale(1.4); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.spiralOut {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        #ff6600 0deg 12deg,
+        #00ff99 12deg 24deg,
+        #0099ff 24deg 36deg
+    );
+    mask-image: radial-gradient(circle, transparent 0%, black 50%, transparent 95%);
+    animation: spiralOutFX 3s linear infinite;
+}
+@keyframes spiralOutFX {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(-360deg) scale(1.4); }
+}
+
+/* ============================================================
+   SCENA 19 – SPIRALĂ MULTI-BRAȚE
+   ============================================================ */
+.spiralArms {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        #ff00ff 0deg 6deg,
+        transparent 6deg 12deg
+    );
+    mask-image: radial-gradient(circle, black 35%, transparent 90%);
+    animation: armsFX 4s linear infinite;
+}
+@keyframes armsFX {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.25); }
+}
+
+/* ============================================================
+   SCENA 20 – COMBO: VORTEX + SPIRALĂ + RIPPLE
+   ============================================================ */
+.combo {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-conic-gradient(#ff00ff 0deg 10deg, #00ffff 10deg 20deg),
+        radial-gradient(circle, rgba(255,0,255,0.6), transparent 70%);
+    animation: comboFX 3s linear infinite;
+}
+@keyframes comboFX {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
